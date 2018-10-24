@@ -9,12 +9,12 @@
 
   设计模式大致可以分为三大类：
   # 创建型
-    ## <font color="blue">一、[单例模式(Singleton)](#1)</font>
-    ## <font color="blue">二、[原型模式(Prototype)](#2)</font>
-    ## <font color="blue">三、[生成器模式(Builder)](#3)</font>
-    ## <font color="blue">四、[工厂方法模式(Factory Method)](#4)</font>
-    ## <font color="blue">五、[抽象工厂模式(Abstract Factory)](#5)</font>
-    ## <font color="blue">[简单工厂模式(不属于gof-23)](#simple)</font>
+    ## [单例模式(Singleton)](#1)
+    ## 二、[原型模式(Prototype)](#2)
+    ## 三、[生成器模式(Builder)](#3)
+    ## 四、[工厂方法模式(Factory Method)](#4)
+    ## 五、[抽象工厂模式(Abstract Factory)](#5)
+    ## [简单工厂模式(不属于gof-23)](#simple)
   
   
   <h2 id="1">一、单例模式(Singleton) </h2>
