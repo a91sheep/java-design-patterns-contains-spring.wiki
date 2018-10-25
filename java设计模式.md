@@ -8,9 +8,9 @@
   6. 开闭原则
 
   设计模式大致可以分为三大类：
-  # 创建型<br/>
-    [一、单例模式Singleton](#1)
-    [二、原型模式(Prototype)](#2)
+  创建型<br/>
+    [一、单例模式Singleton](#1)
+    [二、原型模式Prototype](#2)
     [三、生成器模式(Builder)](#3)
     [四、工厂方法模式(Factory Method)](#4)
     [五、抽象工厂模式(Abstract Factory)](#5)
