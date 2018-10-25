@@ -9,21 +9,21 @@
 
   设计模式大致可以分为三大类：
   # 创建型<br/>
-     [一、单例模式Singleton](#1)
+    [一、单例模式Singleton](#1)
     [二、原型模式(Prototype)](#2)
-    ## [三、生成器模式(Builder)](#3)
-    ## [四、工厂方法模式(Factory Method)](#4)
-    ## [五、抽象工厂模式(Abstract Factory)](#5)
-    ## [简单工厂模式(不属于gof-23)](#simple)
+    [三、生成器模式(Builder)](#3)
+    [四、工厂方法模式(Factory Method)](#4)
+    [五、抽象工厂模式(Abstract Factory)](#5)
+    [简单工厂模式(不属于gof-23)](#simple)
   
   
   <h2 id="1">一、单例模式(Singleton) </h2>
  
-  <h2 id="1">二、原型模式(Prototype) </h2>
-  <h2 id="1">三、生成器模式(Builder) </h2>
-  <h2 id="1">四、工厂方法模式(Factory Method) </h2>
-  <h2 id="1">五、抽象工厂模式(Abstract Factory) </h2>
-  <h2 id="1"> 简单工厂模式(不属于gof-23) </h2>
+  <h2 id="2">二、原型模式(Prototype) </h2>
+  <h2 id="3">三、生成器模式(Builder) </h2>
+  <h2 id="4">四、工厂方法模式(Factory Method) </h2>
+  <h2 id="5">五、抽象工厂模式(Abstract Factory) </h2>
+  <h2 id="simple"> 简单工厂模式(不属于gof-23) </h2>
   一个工厂类根据传入的参数，动态决定创建哪一个产品类。不属于23种GOF设计模式。<font color="red">spring中的BeanFactory就是简单工厂模式的应用。但是spring的ioc通过反射来实现，需求变动时不需要重新编译代码。而简单工厂在新增一个产品的时候，需要修改代码重新编译</font>
   
 
