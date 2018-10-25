@@ -10,8 +10,8 @@
   设计模式大致可以分为三大类：<br/>
   ## 创建型：（共5种）  
   ...                             
-    [一、单例模式Singleton](#1)<br/>
-    [二、原型模式Prototype](#2)<br/>
+    [一、单例模式(Singleton)](#1)<br/>
+    [二、原型模式(Prototype)](#2)<br/>
     [三、生成器模式(Builder)](#3)<br/>
     [四、工厂方法模式(Factory Method)](#4)<br/>
     [五、抽象工厂模式(Abstract Factory)](#5)<br/>
