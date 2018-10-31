@@ -8,24 +8,36 @@
   6. 开闭原则
 
   设计模式大致可以分为三大类：<br/>
-  ## 创建型：（共5种）  
-  ...                             
-    [一、单例模式(Singleton)](#1)<br/>
-    [二、原型模式(Prototype)](#2)<br/>
-    [三、建造者模式(Builder)](#3)<br/>
-    [四、工厂方法模式(Factory Method)](#4)<br/>
-    [五、抽象工厂模式(Abstract Factory)](#5)<br/>
-    [简单工厂模式(不属于gof-23)](#simple)<br/>
-  ## 结构型：（共7种）  
-  ...                   
-    [六、适配器模式(Adapter)](#Adapter)<br/>
-    [七、代理模式(Proxy)](#7)<br/>
-    [八、复合模式(Composite)](#8)<br/>
-    [九、外观模式(Facade)](#9)<br/>
-    [十、桥接模式(Bridge)](#10)<br/>
-    [十一、享元模式(Flyweight)](#11)<br/>
-    [十二、装饰者模式(Decorator)](#12)<br/>
+## 创建型：（共5种）
+
+### 一. [单例模式(Singleton)](#1)
+
+### 二. [原型模式(Prototype)](#2)
+
+### 三. [建造者模式(Builder)](#3)
+
+### 四. [工厂方法模式(Factory Method)](#4)
+
+### 五. [抽象工厂模式(Abstract Factory)](#5)  
   
+### . [简单工厂模式(不属于gof-23)](#simple)
+                             
+## 结构型：（共7种）  
+  
+### 六. [适配器模式(Adapter)](#6)   
+  
+### 七. [代理模式(Proxy)](#7)  
+  
+### 八. [复合模式(Composite)](#8)  
+  
+### 九. [外观模式(Facade)](#9)  
+  
+### 十. [桥接模式(Bridge)](#10)  
+  
+### 十一. [享元模式(Flyweight)](#11)  
+  
+### 十二. [装饰者模式(Decorator)](#12)  
+    
   <h3 id="1">一、单例模式(Singleton) </h3>
 &emsp;&emsp;一个类在全局只有一个实例。在spring中，我们在getBean()的时候，就会通过beanFactory去执行doGetBean(),然后里面有个getSingleton(beanName)方法，大家可以看下DefaultSingletonBeanRegistry.getSingleton(beanName)方法。spring先从容器内存中查找，没有的话就双重null判断以及加锁来创建单例，并且放入容器内存中。
   <h3 id="2">二、原型模式(Prototype) </h3>
