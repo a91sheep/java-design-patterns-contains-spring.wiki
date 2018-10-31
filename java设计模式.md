@@ -16,7 +16,15 @@
     [四、工厂方法模式(Factory Method)](#4)<br/>
     [五、抽象工厂模式(Abstract Factory)](#5)<br/>
     [简单工厂模式(不属于gof-23)](#simple)<br/>
-  
+  ## 结构型：（共7种）  
+  ...                             
+    [六、适配器模式(Adapter)](#6)<br/>
+    [七、代理模式(Proxy)](#7)<br/>
+    [八、复合模式(Composite)](#8)<br/>
+    [九、外观模式(Facade)](#9)<br/>
+    [十、桥接模式(Bridge)](#10)<br/>
+    [十一、享元模式(Flyweight)](#11)<br/>
+    [十二、装饰者模式(Decorator)](#12)<br/>
   
   <h3 id="1">一、单例模式(Singleton) </h3>
 &emsp;&emsp;一个类在全局只有一个实例。在spring中，我们在getBean()的时候，就会通过beanFactory去执行doGetBean(),然后里面有个getSingleton(beanName)方法，大家可以看下DefaultSingletonBeanRegistry.getSingleton(beanName)方法。spring先从容器内存中查找，没有的话就双重null判断以及加锁来创建单例，并且放入容器内存中。
@@ -30,6 +38,59 @@
 &emsp;&emsp;对一组具有相同主题的工厂进行封装（产品族）。比如生产笔记本电脑的工厂，我们如果使用工厂模式，那么可能会有cpu工厂，显示屏工厂，键盘工厂。但是如果使用抽象工厂模式的话，那么就是一个电脑工厂，电脑工厂包含了cpu,显示屏，键盘等。
   <h3 id="simple"> 简单工厂模式(不属于gof-23) </h3>
 &emsp;&emsp;一个工厂类根据传入的参数，动态决定创建哪一个产品类。不属于23种GOF设计模式。<font color="red">spring中的BeanFactory就是简单工厂模式的应用。但是spring的ioc通过反射来实现，需求变动时不需要重新编译代码。而简单工厂在新增一个产品的时候，需要修改代码重新编译</font>
-  
+  <h3 id="6">六、适配器模式Adapter) </h3>
+&emsp;&emsp;适配器的功能就是将一种接口改造成另外一种接口。在spring中也有多处应用了适配器模式。以我最近再看的spring aop为例子。在JdkDynamicAopProxy的回调方法invoke()中，有一个List<Object> chain = this.advised.getInterceptorsAndDynamicInterceptionAdvice(method, targetClass)来获取增强的拦截器链。
+<pre><code>
+public List<Object> getInterceptorsAndDynamicInterceptionAdvice(Method method, Class<?> targetClass) {
+		MethodCacheKey cacheKey = new MethodCacheKey(method);
+		List<Object> cached = this.methodCache.get(cacheKey);
+		if (cached == null) {
+                        //我们看下这个方法的实现
+			cached = this.advisorChainFactory.getInterceptorsAndDynamicInterceptionAdvice(
+					this, method, targetClass);
+			this.methodCache.put(cacheKey, cached);
+		}
+		return cached;
+	}
+</code></pre>
+&emsp;&emsp;为了简单起见，直接跳到getInterceptorsAndDynamicInterceptionAdvice()里面的MethodInterceptor[] interceptors = registry.getInterceptors(advisor)这行代码，进入DefaultAdvisorAdapterRegistry.getInterceptors(Advisor advisor)
+<pre><code>
+@Override
+	public MethodInterceptor[] getInterceptors(Advisor advisor) throws UnknownAdviceTypeException {
+		List<MethodInterceptor> interceptors = new ArrayList<MethodInterceptor>(3);
+		Advice advice = advisor.getAdvice();
+		if (advice instanceof MethodInterceptor) {
+			interceptors.add((MethodInterceptor) advice);
+		}
+		for (AdvisorAdapter adapter : this.adapters) {
+			if (adapter.supportsAdvice(advice)) {
+                                //这一步把advisor适配成了MethodInterceptor
+				interceptors.add(adapter.getInterceptor(advisor));
+			}
+		}
+		if (interceptors.isEmpty()) {
+			throw new UnknownAdviceTypeException(advisor.getAdvice());
+		}
+		return interceptors.toArray(new MethodInterceptor[interceptors.size()]);
+	}
+</code></pre> 
+&emsp;&emsp;我们以前置增强为例，看下实现
+<pre><code>
+class MethodBeforeAdviceAdapter implements AdvisorAdapter, Serializable {
 
-   
+	@Override
+	public boolean supportsAdvice(Advice advice) {
+		return (advice instanceof MethodBeforeAdvice);
+	}
+
+	@Override
+	public MethodInterceptor getInterceptor(Advisor advisor) {
+                //获取advice
+		MethodBeforeAdvice advice = (MethodBeforeAdvice) advisor.getAdvice();
+                //把advice改造成MethodBeforeAdviceInterceptor拦截器
+		return new MethodBeforeAdviceInterceptor(advice);
+	}
+
+}
+</code></pre>
+&emsp;&emsp;通过上面的例子，我们可以看到， MethodBeforeAdviceAdapter把Advisor适配成了MethodBeforeAdviceInterceptor
