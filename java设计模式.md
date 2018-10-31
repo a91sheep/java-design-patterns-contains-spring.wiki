@@ -17,7 +17,7 @@
     [五、抽象工厂模式(Abstract Factory)](#5)<br/>
     [简单工厂模式(不属于gof-23)](#simple)<br/>
   ## 结构型：（共7种）  
-  ...                             
+  ...                   
     [六、适配器模式(Adapter)](#6)<br/>
     [七、代理模式(Proxy)](#7)<br/>
     [八、复合模式(Composite)](#8)<br/>
