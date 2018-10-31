@@ -12,7 +12,7 @@
   ...                             
     [一、单例模式(Singleton)](#1)<br/>
     [二、原型模式(Prototype)](#2)<br/>
-    [三、生成器模式(Builder)](#3)<br/>
+    [三、建造者模式(Builder)](#3)<br/>
     [四、工厂方法模式(Factory Method)](#4)<br/>
     [五、抽象工厂模式(Abstract Factory)](#5)<br/>
     [简单工厂模式(不属于gof-23)](#simple)<br/>
@@ -22,7 +22,7 @@
 &emsp;&emsp;一个类在全局只有一个实例。在spring中，我们在getBean()的时候，就会通过beanFactory去执行doGetBean(),然后里面有个getSingleton(beanName)方法，大家可以看下DefaultSingletonBeanRegistry.getSingleton(beanName)方法。spring先从容器内存中查找，没有的话就双重null判断以及加锁来创建单例，并且放入容器内存中。
   <h3 id="2">二、原型模式(Prototype) </h3>
 &emsp;&emsp;通过复制一个已经存在的实例来创建新的实例。在spring中，我们可以参考下多例。
-  <h3 id="3">三、生成器模式(Builder) </h3>
+  <h3 id="3">三、建造者模式(Builder) </h3>
   <h3 id="4">四、工厂方法模式(Factory Method) </h3>  
 &emsp;&emsp;定义一个创建对象的接口，由不同的接口实现类去创建不同的对象。即具体的工厂去创建具体的产品对象。在spring中，FactoryBean就是典型的工厂方法模式，由实现该接口的具体类，来完成具体bean实例化的逻辑。
   <h3 id="5">五、抽象工厂模式(Abstract Factory) </h3>
