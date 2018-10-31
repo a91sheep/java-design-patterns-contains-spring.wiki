@@ -50,7 +50,7 @@
 &emsp;&emsp;对一组具有相同主题的工厂进行封装（产品族）。比如生产笔记本电脑的工厂，我们如果使用工厂模式，那么可能会有cpu工厂，显示屏工厂，键盘工厂。但是如果使用抽象工厂模式的话，那么就是一个电脑工厂，电脑工厂包含了cpu,显示屏，键盘等。
   <h3 id="simple"> 简单工厂模式(不属于gof-23) </h3>
 &emsp;&emsp;一个工厂类根据传入的参数，动态决定创建哪一个产品类。不属于23种GOF设计模式。<font color="red">spring中的BeanFactory就是简单工厂模式的应用。但是spring的ioc通过反射来实现，需求变动时不需要重新编译代码。而简单工厂在新增一个产品的时候，需要修改代码重新编译。
-  <h3 id="Adapter">六、适配器模式(Adapter) </h3>  
+  <h3 id="6">六、适配器模式(Adapter) </h3>  
 &emsp;&emsp;适配器的功能就是将一种接口改造成另外一种接口。在spring中也有多处应用了适配器模式。以我最近再看的spring aop为例子。在JdkDynamicAopProxy的回调方法invoke()中，有一个List&lt;Object&gt; chain = this.advised.getInterceptorsAndDynamicInterceptionAdvice(method, targetClass)来获取增强的拦截器链。
 <pre><code>
 public List<Object> getInterceptorsAndDynamicInterceptionAdvice(Method method, Class&lt;?&gt; targetClass) {
