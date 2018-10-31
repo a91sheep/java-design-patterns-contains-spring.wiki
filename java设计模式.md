@@ -23,6 +23,7 @@
   <h3 id="2">二、原型模式(Prototype) </h3>
 &emsp;&emsp;通过复制一个已经存在的实例来创建新的实例。在spring中，我们可以参考下多例。
   <h3 id="3">三、建造者模式(Builder) </h3>
+&emsp;&emsp;todo。。。。。。
   <h3 id="4">四、工厂方法模式(Factory Method) </h3>  
 &emsp;&emsp;定义一个创建对象的接口，由不同的接口实现类去创建不同的对象。即具体的工厂去创建具体的产品对象。在spring中，FactoryBean就是典型的工厂方法模式，由实现该接口的具体类，来完成具体bean实例化的逻辑。
   <h3 id="5">五、抽象工厂模式(Abstract Factory) </h3>
