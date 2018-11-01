@@ -107,5 +107,5 @@ class MethodBeforeAdviceAdapter implements AdvisorAdapter, Serializable {
 </code></pre>
 &emsp;&emsp;通过上面的例子，我们可以看到， MethodBeforeAdviceAdapter把Advisor适配成了MethodBeforeAdviceInterceptor。  
 <h3 id="7">七、代理模式(Proxy) </h3>  
-&emsp;&emsp;代理模式主要是利用代理对象对目标对象进行控制。可以分为静态代理（硬编码）和动态代理。我之前写过一篇[Spring Aop源码分析](https://juejin.im/post/5bd7d53af265da0ab9161351)的文章，里面使用的JdkDynamicAopProxy和ObjenesisCglibAopProxy就是基于jdk和cglib的动态代理。  
+&emsp;&emsp;代理模式主要是利用代理对象对目标对象进行控制。可以分为静态代理（硬编码）和动态代理。我之前写过一篇[SpringAop源码分析](https://juejin.im/post/5bd7d53af265da0ab9161351) 的文章，里面使用的JdkDynamicAopProxy和ObjenesisCglibAopProxy就是基于jdk和cglib的动态代理。  
  
