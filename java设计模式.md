@@ -175,10 +175,11 @@ protected BeanWrapper instantiateBean(final String beanName, final RootBeanDefin
 		}
 	}
 </code></pre>  
-&emsp;&emsp;我们可以看到，通过getInstantiationStrategy()方法来获取具体的实例化策略，这里本没有传入参数决定使用何种策略，因为这里默认只有一种策略，即使用CglibSubclassingInstantiationStrategy来创建bean实例。  
-&emsp;&emsp;看到这里，大家可能会疑惑，这怎么和简单工厂模式这么像啊。。orz。。  
-&emsp;&emsp;其实结构上两者真的非常像，但是用途上还是由区别的。  
-&emsp;&emsp;1、简单工厂模式是创建型的，主要目的是为了创建对象；策略模式是行为型模式，主要是为了根据环境（条件），让一个对象在对中行为中选择一种行为。  
-&emsp;&emsp;2、工厂相当于黑盒子，关注于工厂的创建；策略相当于白盒子，关注于行为的封装。 
- 
+&emsp;&emsp;我们可以看到，通过getInstantiationStrategy()方法来获取具体的实例化策略，这里本没有传入参数决定使用何种策略，因为这里默认只有一种策略，即使用CglibSubclassingInstantiationStrategy来创建bean实例。<br/>  
+&emsp;&emsp;看到这里，大家可能会疑惑，这怎么和简单工厂模式这么像啊。。orz。。<br/>  
+&emsp;&emsp;其实结构上两者真的非常像，但是用途上还是由区别的。<br/>  
+&emsp;&emsp;1、简单工厂模式是创建型的，主要目的是为了创建对象；策略模式是行为型模式，主要是为了根据环境（条件），让一个对象在对中行为中选择一种行为。<br/>  
+&emsp;&emsp;2、工厂相当于黑盒子，关注于工厂的创建；策略相当于白盒子，关注于行为的封装。<br/>  
+
+
  
