@@ -146,6 +146,39 @@ todo ......
 &emsp;&emsp; 装饰模式：装饰类通过增加方法或者改变目标类接口的方式来增强或者改变原有类的功能。 这里和适配器的目的有些不一样，适配器是为了改造接口适应另外一种场景，不改变原有功能。  
 <h3 id="13">十三、观察者模式(Observer) </h3>  
 &emsp;&emsp;定义对象间的一对多的依赖关系，当一个对象的状态发生改变时，所有依赖于它的对象都得到通知并被自动更新。在spring中，事件的广播和监听就是这一模式的应用。详细可以看下 [spring容器的启动](https://juejin.im/post/5bc987e1f265da0a867c6c34)  当中第8步初始化广播器和第10步注册监听器，第10步中发布事件就是消息的通知。  
- 
+<h3 id="14">十四、策略模式(Strategy) </h3>  
+&emsp;&emsp;由客户端决定（传入参数），决定使用何种策略（何种逻辑）来处理某种行为。比如旅行出行，你可以坐火车，也可以选择飞机。完全由人来决定使用什么策略。在spring中，我们实例化bean的时候，AbstractAutowireCapableBeanFactory.instantiateBean()方法中，如下  
+<pre><code>
+protected BeanWrapper instantiateBean(final String beanName, final RootBeanDefinition mbd) {
+		try {
+			Object beanInstance;
+			final BeanFactory parent = this;
+			if (System.getSecurityManager() != null) {
+				beanInstance = AccessController.doPrivileged(new PrivilegedAction&lt;Object&gt;() {
+					@Override
+					public Object run() {
+						return getInstantiationStrategy().instantiate(mbd, beanName, parent);
+					}
+				}, getAccessControlContext());
+			}
+			else {
+                                //看getInstantiationStrategy()方法就是策略模式的实现
+				beanInstance = getInstantiationStrategy().instantiate(mbd, beanName, parent);
+			}
+			BeanWrapper bw = new BeanWrapperImpl(beanInstance);
+			initBeanWrapper(bw);
+			return bw;
+		}
+		catch (Throwable ex) {
+			throw new BeanCreationException(
+					mbd.getResourceDescription(), beanName, "Instantiation of bean failed", ex);
+		}
+	}
+</code></pre>  
+&emsp;&emsp;我们可以看到，通过getInstantiationStrategy()方法来获取具体的实例化策略，这里本没有传入参数决定使用何种策略，因为这里默认只有一种策略，即使用CglibSubclassingInstantiationStrategy来创建bean实例。  
+&emsp;&emsp;看到这里，大家可能会疑惑，这怎么和简单工厂模式这么像啊。。orz。。  
+&emsp;&emsp;其实结构上两者真的非常像，但是用途上还是由区别的。  
+&emsp;&emsp;1、简单工厂模式是创建型的，主要目的是为了创建对象；策略模式是行为型模式，主要是为了根据环境（条件），让一个对象在对中行为中选择一种行为。  
+&emsp;&emsp;2、工厂相当于黑盒子，关注于工厂的创建；策略相当于白盒子，关注于行为的封装。 
  
  
