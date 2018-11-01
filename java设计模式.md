@@ -37,8 +37,34 @@
 ### 十一. [享元模式(Flyweight)](#11)  
   
 ### 十二. [装饰模式(Decorator)](#12)  
-    
-  <h3 id="1">一、单例模式(Singleton) </h3>
+  
+## 行为型：（共11种）  
+  
+### 十三. [观察者模式(Observer)](#13)  
+  
+### 十四. [策略模式(Strategy)](#14)  
+  
+### 十五. [命令模式(Command)](#15)  
+  
+### 十六. [迭代器模式(Iterator)](#16)  
+  
+### 十七. [模版方法模式(Template Method)](#17)  
+  
+### 十八. [解释器模式(Interpreter)](#18)  
+  
+### 十九. [访问者模式(Vistor)](#19)  
+  
+### 二十. [备忘录模式(Memento)](#20)  
+  
+### 二十一. [中介者模式(Mediator)](#21)  
+  
+### 二十二. [责任链模式(Chain of Responsibility)](#22)  
+  
+### 二十三. [状态模式(State)](#23)  
+  
+  
+
+<h3 id="1">一、单例模式(Singleton) </h3>
 &emsp;&emsp;一个类在全局只有一个实例。在spring中，我们在getBean()的时候，就会通过beanFactory去执行doGetBean(),然后里面有个getSingleton(beanName)方法，大家可以看下DefaultSingletonBeanRegistry.getSingleton(beanName)方法。spring先从容器内存中查找，没有的话就双重null判断以及加锁来创建单例，并且放入容器内存中。
   <h3 id="2">二、原型模式(Prototype) </h3>
 &emsp;&emsp;通过复制一个已经存在的实例来创建新的实例。在spring中，我们可以参考下多例。
@@ -118,6 +144,8 @@ todo ......
 todo ......    
 <h3 id="12">十二、装饰模式(Decorator) </h3>  
 &emsp;&emsp; 装饰模式：装饰类通过增加方法或者改变目标类接口的方式来增强或者改变原有类的功能。 这里和适配器的目的有些不一样，适配器是为了改造接口适应另外一种场景，根本目的不是为了增强。  
+<h3 id="12">十三、观察者模式(Observer) </h3>  
+&emsp;&emsp;  
  
-    
+ 
  
