@@ -28,7 +28,7 @@
   
 ### 七. [代理模式(Proxy)](#7)  
   
-### 八. [复合模式(Composite)](#8)  
+### 八. [组合模式(Composite)](#8)  
   
 ### 九. [外观模式(Facade)](#9)  
   
@@ -36,7 +36,7 @@
   
 ### 十一. [享元模式(Flyweight)](#11)  
   
-### 十二. [装饰者模式(Decorator)](#12)  
+### 十二. [装饰模式(Decorator)](#12)  
     
   <h3 id="1">一、单例模式(Singleton) </h3>
 &emsp;&emsp;一个类在全局只有一个实例。在spring中，我们在getBean()的时候，就会通过beanFactory去执行doGetBean(),然后里面有个getSingleton(beanName)方法，大家可以看下DefaultSingletonBeanRegistry.getSingleton(beanName)方法。spring先从容器内存中查找，没有的话就双重null判断以及加锁来创建单例，并且放入容器内存中。
@@ -108,4 +108,12 @@ class MethodBeforeAdviceAdapter implements AdvisorAdapter, Serializable {
 &emsp;&emsp;通过上面的例子，我们可以看到， MethodBeforeAdviceAdapter把Advisor适配成了MethodBeforeAdviceInterceptor。  
 <h3 id="7">七、代理模式(Proxy) </h3>  
 &emsp;&emsp;代理模式主要是利用代理对象对目标对象进行控制。可以分为静态代理（硬编码）和动态代理。我之前写过一篇[SpringAop源码分析](https://juejin.im/post/5bd7d53af265da0ab9161351) 的文章，里面使用的JdkDynamicAopProxy和ObjenesisCglibAopProxy就是基于jdk和cglib的动态代理。  
+<h3 id="8">八、组合模式(Composite) </h3>  
+&emsp;&emsp;组合模式组合多个对象形成树形结构，用于描述“整体-部分”的关系。  
+<h3 id="9">九、外观模式(Facade) </h3>  
+&emsp;&emsp;定义一个高层次的接口对外服务，外部通过这个接口使用各个子系统中的一群接口。现在的智能家电管家就类似，一个开关键可以控制多个电器的开关。  
+<h3 id="12">十二、装饰模式(Decorator) </h3>  
+&emsp;&emsp; 装饰模式：装饰类通过增加方法或者改变目标类接口的方式来增强或者改变原有类的功能。 这里和适配器的目的有些不一样，适配器是为了改造接口适应另外一种场景，根本目的不是为了增强。  
+ 
+    
  
