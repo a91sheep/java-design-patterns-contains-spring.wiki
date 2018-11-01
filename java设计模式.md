@@ -43,7 +43,7 @@
   <h3 id="2">二、原型模式(Prototype) </h3>
 &emsp;&emsp;通过复制一个已经存在的实例来创建新的实例。在spring中，我们可以参考下多例。
   <h3 id="3">三、建造者模式(Builder) </h3>
-&emsp;&emsp;todo。。。。。。
+todo......
   <h3 id="4">四、工厂方法模式(Factory Method) </h3>  
 &emsp;&emsp;定义一个创建对象的接口，由不同的接口实现类去创建不同的对象。即具体的工厂去创建具体的产品对象。在spring中，FactoryBean就是典型的工厂方法模式，由实现该接口的具体类，来完成具体bean实例化的逻辑。
   <h3 id="5">五、抽象工厂模式(Abstract Factory) </h3>
@@ -112,6 +112,10 @@ class MethodBeforeAdviceAdapter implements AdvisorAdapter, Serializable {
 &emsp;&emsp;组合模式组合多个对象形成树形结构，用于描述“整体-部分”的关系。  
 <h3 id="9">九、外观模式(Facade) </h3>  
 &emsp;&emsp;定义一个高层次的接口对外服务，外部通过这个接口使用各个子系统中的一群接口。现在的智能家电管家就类似，一个开关键可以控制多个电器的开关。  
+<h3 id="10">十、桥接模式(Bridge) </h3>  
+todo ......  
+<h3 id="11">十一、享元模式(Flyweight) </h3>  
+todo ......    
 <h3 id="12">十二、装饰模式(Decorator) </h3>  
 &emsp;&emsp; 装饰模式：装饰类通过增加方法或者改变目标类接口的方式来增强或者改变原有类的功能。 这里和适配器的目的有些不一样，适配器是为了改造接口适应另外一种场景，根本目的不是为了增强。  
  
