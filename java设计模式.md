@@ -180,6 +180,11 @@ protected BeanWrapper instantiateBean(final String beanName, final RootBeanDefin
 &emsp;&emsp;其实结构上两者真的非常像，但是用途上还是由区别的。<br/>  
 &emsp;&emsp;1、简单工厂模式是创建型的，主要目的是为了创建对象；策略模式是行为型模式，主要是为了根据环境（条件），让一个对象在对中行为中选择一种行为。<br/>  
 &emsp;&emsp;2、工厂相当于黑盒子，关注于工厂的创建；策略相当于白盒子，关注于行为的封装。<br/>  
+<h3 id="15">十五、命令模式(Command) </h3>  
+&emsp;&emsp;用户把请求封装成命令（对象），发送给接收者，然后由接收者执行具体的命令。这样做到了调用者和具体执行者的分离。  
+<h3 id="16">十六、迭代器模式(Iterator) </h3>  
+&emsp;&emsp;提供一种方法访问一个容器对象中各个元素，而又不需暴露该对象的内部细节。这个模式大家都不会陌生，java的各个集合类中就会有自己的迭代器实现。我也是模拟了ArrayList中迭代器的实现，来描述这个流程    
+<h3 id="17">十七、模版方法模式(Template Method) </h3>  
 
 
  
