@@ -133,7 +133,7 @@ class MethodBeforeAdviceAdapter implements AdvisorAdapter, Serializable {
 </code></pre>
 &emsp;&emsp;通过上面的例子，我们可以看到， MethodBeforeAdviceAdapter把Advisor适配成了MethodBeforeAdviceInterceptor。  
 <h3 id="7">七、代理模式(Proxy) </h3>  
-&emsp;&emsp;代理模式主要是利用代理对象对目标对象进行控制。可以分为静态代理（硬编码）和动态代理。我之前写过一篇[SpringAop源码分析](https://juejin.im/post/5bd7d53af265da0ab9161351) 的文章，里面使用的JdkDynamicAopProxy和ObjenesisCglibAopProxy就是基于jdk和cglib的动态代理。  
+&emsp;&emsp;代理模式主要是利用代理对象对目标对象进行控制。可以分为静态代理（硬编码）和动态代理。我之前写过一篇[SpringAop源码分析](https://juejin.im/post/5bd7d53af265da0ab9161351)的文章，里面使用的JdkDynamicAopProxy和ObjenesisCglibAopProxy就是基于jdk和cglib的动态代理。  
 <h3 id="8">八、组合模式(Composite) </h3>  
 &emsp;&emsp;组合模式组合多个对象形成树形结构，用于描述“整体-部分”的关系。  
 <h3 id="9">九、外观模式(Facade) </h3>  
@@ -145,7 +145,7 @@ todo ......
 <h3 id="12">十二、装饰模式(Decorator) </h3>  
 &emsp;&emsp; 装饰模式：装饰类通过增加方法或者改变目标类接口的方式来增强或者改变原有类的功能。 这里和适配器的目的有些不一样，适配器是为了改造接口适应另外一种场景，不改变原有功能。  
 <h3 id="13">十三、观察者模式(Observer) </h3>  
-&emsp;&emsp;定义对象间的一对多的依赖关系，当一个对象的状态发生改变时，所有依赖于它的对象都得到通知并被自动更新。在spring中，事件的广播和监听就是这一模式的应用。详细可以看下 [spring容器的启动](https://juejin.im/post/5bc987e1f265da0a867c6c34)  当中第8步初始化广播器和第10步注册监听器，第10步中发布事件就是消息的通知。  
+&emsp;&emsp;定义对象间的一对多的依赖关系，当一个对象的状态发生改变时，所有依赖于它的对象都得到通知并被自动更新。在spring中，事件的广播和监听就是这一模式的应用。详细可以看下[spring容器的启动](https://juejin.im/post/5bc987e1f265da0a867c6c34)当中第8步初始化广播器和第10步注册监听器，第10步中发布事件就是消息的通知。  
 <h3 id="14">十四、策略模式(Strategy) </h3>  
 &emsp;&emsp;由客户端决定（传入参数），决定使用何种策略（何种逻辑）来处理某种行为。比如旅行出行，你可以坐火车，也可以选择飞机。完全由人来决定使用什么策略。在spring中，我们实例化bean的时候，AbstractAutowireCapableBeanFactory.instantiateBean()方法中，如下  
 <pre><code>
