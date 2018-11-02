@@ -185,6 +185,7 @@ protected BeanWrapper instantiateBean(final String beanName, final RootBeanDefin
 <h3 id="16">十六、迭代器模式(Iterator) </h3>  
 &emsp;&emsp;提供一种方法访问一个容器对象中各个元素，而又不需暴露该对象的内部细节。这个模式大家都不会陌生，java的各个集合类中就会有自己的迭代器实现。我也是模拟了ArrayList中迭代器的实现，来描述这个流程    
 <h3 id="17">十七、模版方法模式(Template Method) </h3>  
+&emsp;&emsp; 定义一个操作中的算法的骨架，而将一些步骤延迟到子类中。模板方法使得子类可以不改变一个算法的结构即可重定义该算法的某些特定步骤。  
 
 
  
