@@ -69,7 +69,7 @@
   <h3 id="2">二、原型模式(Prototype) </h3>
 &emsp;&emsp;通过复制一个已经存在的实例来创建新的实例。在spring中，我们可以参考下多例。
   <h3 id="3">三、建造者模式(Builder) </h3>
-todo......
+&emsp;&emsp;对复杂对象的创建过程进行抽象，确认创建步骤，具体实现由子类实现。外部人员只需要知道想要什么产品，然后交由具体的创建者去创建。  
   <h3 id="4">四、工厂方法模式(Factory Method) </h3>  
 &emsp;&emsp;定义一个创建对象的接口，由不同的接口实现类去创建不同的对象。即具体的工厂去创建具体的产品对象。在spring中，FactoryBean就是典型的工厂方法模式，由实现该接口的具体类，来完成具体bean实例化的逻辑。
   <h3 id="5">五、抽象工厂模式(Abstract Factory) </h3>
@@ -255,7 +255,20 @@ protected BeanWrapper instantiateBean(final String beanName, final RootBeanDefin
 		}
 	}
 </code></pre>  
-&emsp;&emsp;我们可以看到refresh()方法定义了容器启动过程的步骤和顺序，其中postProcessBeanFactory(beanFactory)和onRefresh()是钩子方法，留给子类去增强。obtainFreshBeanFactory()这个方法中是可变步骤，refreshBeanFactory()和getBeanFactory()都是抽象方法，交由具体的子类去实现。这里只是简单介绍下，如果想了解spring容器详细一些的点，可以看下我之前写的一篇文章[spring容器的启动](https://juejin.im/post/5bc987e1f265da0a867c6c34) 
+&emsp;&emsp;我们可以看到refresh()方法定义了容器启动过程的步骤和顺序，其中postProcessBeanFactory(beanFactory)和onRefresh()是钩子方法，留给子类去增强。obtainFreshBeanFactory()这个方法中是可变步骤，refreshBeanFactory()和getBeanFactory()都是抽象方法，交由具体的子类去实现。这里只是简单介绍下，如果想了解spring容器详细一些的点，可以看下我之前写的一篇文章[spring容器的启动](https://juejin.im/post/5bc987e1f265da0a867c6c34)  
+
+<h3 id="18">十八、解释器模式(Interpreter) </h3>  
+todo...  
+<h3 id="19">十九、访问者模式(Vistor)) </h3>  
+todo...  
+<h3 id="20">二十、备忘录模式(Memento) </h3>  
+todo...  
+<h3 id="21">二十一、中介者模式(Mediator) </h3>  
+todo...  
+<h3 id="22">二十二、责任链模式(Chain of Responsibility) </h3>  
+todo...  
+<h3 id="23">二十三、状态模式(State) </h3>  
+todo... 
 
 
  
