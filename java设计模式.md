@@ -186,6 +186,76 @@ protected BeanWrapper instantiateBean(final String beanName, final RootBeanDefin
 &emsp;&emsp;提供一种方法访问一个容器对象中各个元素，而又不需暴露该对象的内部细节。这个模式大家都不会陌生，java的各个集合类中就会有自己的迭代器实现。我也是模拟了ArrayList中迭代器的实现，来描述这个流程    
 <h3 id="17">十七、模版方法模式(Template Method) </h3>  
 &emsp;&emsp; 定义一个操作中的算法的骨架，而将一些步骤延迟到子类中。模板方法使得子类可以不改变一个算法的结构即可重定义该算法的某些特定步骤。  
+&emsp;&emsp;在spring中，soring容器的启动过程，其实就是模版方法的实现。我们看下AbstractApplicationContext.refresh()方法。  
+<pre><code>
+@Override
+	public void refresh() throws BeansException, IllegalStateException {
+		synchronized (this.startupShutdownMonitor) {
+			// Prepare this context for refreshing.
+			prepareRefresh();
+
+			// Tell the subclass to refresh the internal bean factory.
+                        // 看这个创建beanFactory方法，里面就是由子类具体实现的。
+                        // 里面的refreshBeanFactory()和getBeanFactory()都是抽象方法
+			ConfigurableListableBeanFactory beanFactory = obtainFreshBeanFactory();
+
+			// Prepare the bean factory for use in this context.
+			prepareBeanFactory(beanFactory);
+
+			try {
+                                //钩子方法
+				postProcessBeanFactory(beanFactory);
+
+				// Invoke factory processors registered as beans in the context.
+				invokeBeanFactoryPostProcessors(beanFactory);
+
+				// Register bean processors that intercept bean creation.
+				registerBeanPostProcessors(beanFactory);
+
+				// Initialize message source for this context.
+				initMessageSource();
+
+				// Initialize event multicaster for this context.
+				initApplicationEventMulticaster();
+
+				// 钩子方法
+				onRefresh();
+
+				// Check for listener beans and register them.
+				registerListeners();
+
+				// Instantiate all remaining (non-lazy-init) singletons.
+				finishBeanFactoryInitialization(beanFactory);
+
+				// Last step: publish corresponding event.
+				finishRefresh();
+			}
+
+			catch (BeansException ex) {
+				if (logger.isWarnEnabled()) {
+					logger.warn("Exception encountered during context initialization - " +
+							"cancelling refresh attempt: " + ex);
+				}
+
+				// Destroy already created singletons to avoid dangling resources.
+				destroyBeans();
+
+				// Reset 'active' flag.
+				cancelRefresh(ex);
+
+				// Propagate exception to caller.
+				throw ex;
+			}
+
+			finally {
+				// Reset common introspection caches in Spring's core, since we
+				// might not ever need metadata for singleton beans anymore...
+				resetCommonCaches();
+			}
+		}
+	}
+</code></pre>  
+&emsp;&emsp;我们可以看到refresh()方法定义了容器启动过程的步骤和顺序，其中postProcessBeanFactory(beanFactory)和onRefresh()是钩子方法，留给子类去增强。obtainFreshBeanFactory()这个方法中是可变步骤，refreshBeanFactory()和getBeanFactory()都是抽象方法，交由具体的子类去实现。这里只是简单介绍下，如果想了解spring容器详细一些的点，可以看下我之前写的一篇文章[spring容器的启动](https://juejin.im/post/5bc987e1f265da0a867c6c34) 
 
 
  
